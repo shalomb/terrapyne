@@ -26,6 +26,53 @@ Low-level authenticated HTTP gateway to the Terraform Cloud REST API.
 
 ---
 
+## `tfc explore`
+Query organization-wide workspace, provider, module, and Terraform version inventory via TFC Explorer. *(Note: `tfc explorer` is available as an identical alias).*
+
+- `workspaces`: Query organization-wide workspace inventory, drift status, run health, and RUM metrics.
+  - `-o, --organization`: TFC organization name.
+  - `-s, --search`: Filter workspaces containing substring.
+  - `--project`: Filter by project name or ID (`prj-*`).
+  - `--drifted`: Filter for drifted workspaces.
+  - `--failed-checks`: Filter for workspaces with failed health checks.
+  - `-w, --where`: Custom filter expression (`field=val`, `field!=val`, `field~val`, `field!~val`, `field>=val`, `field<=val`, `field>val`, `field<val`). Repeatable.
+  - `--sort`: Sort field.
+  - `--fields`: Comma-separated fields to return.
+  - `-n, --limit`: Maximum results to return.
+  - `--csv`: Export results as CSV directly to stdout.
+  - `-f, --format`: Output format (`table`, `json`).
+- `providers`: Query organization-wide Terraform provider inventory and workspace distribution.
+  - `-o, --organization`: TFC organization name.
+  - `-s, --search`: Filter providers containing substring.
+  - `--version`: Filter by provider version.
+  - `-w, --where`: Custom filter expression. Repeatable.
+  - `--sort`: Sort field (default: `-workspace_count`).
+  - `--fields`: Comma-separated fields to return.
+  - `-n, --limit`: Maximum results to return.
+  - `--csv`: Export results as CSV directly to stdout.
+  - `-f, --format`: Output format (`table`, `json`).
+- `modules`: Query organization-wide Terraform module inventory and workspace distribution.
+  - `-o, --organization`: TFC organization name.
+  - `-s, --search`: Filter modules containing substring.
+  - `--version`: Filter by module version.
+  - `-w, --where`: Custom filter expression. Repeatable.
+  - `--sort`: Sort field (default: `-workspace_count`).
+  - `--fields`: Comma-separated fields to return.
+  - `-n, --limit`: Maximum results to return.
+  - `--csv`: Export results as CSV directly to stdout.
+  - `-f, --format`: Output format (`table`, `json`).
+- `versions`: Query organization-wide Terraform version inventory and workspace distribution.
+  - `-o, --organization`: TFC organization name.
+  - `-s, --search`: Filter versions containing substring.
+  - `-w, --where`: Custom filter expression. Repeatable.
+  - `--sort`: Sort field (default: `-workspace_count`).
+  - `--fields`: Comma-separated fields to return.
+  - `-n, --limit`: Maximum results to return.
+  - `--csv`: Export results as CSV directly to stdout.
+  - `-f, --format`: Output format (`table`, `json`).
+
+---
+
 ## `tfc workspace`
 Workspace management and inspection.
 

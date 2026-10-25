@@ -285,6 +285,7 @@ def test_get_subcommand_hint_matches():
     assert "tfc vcs list" in (
         get_subcommand_hint("GET", "/organizations/my-org/oauth-clients") or ""
     )
+    assert "tfc explore" in (get_subcommand_hint("GET", "/organizations/my-org/explorer") or "")
 
 
 def test_get_subcommand_hint_no_match():
