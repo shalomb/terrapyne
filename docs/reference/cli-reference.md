@@ -26,6 +26,20 @@ Low-level authenticated HTTP gateway to the Terraform Cloud REST API.
 
 ---
 
+## `tfc org`
+Organization discovery and inspection.
+
+- `list`: List accessible organizations without requiring an organization context.
+  - `-s, --search`: Filter organizations by wildcard pattern or substring.
+  - `-n, --limit`: Maximum number of organizations to show (default: 100).
+  - `-f, --format`: Output format: `table` (default) or `json`.
+- `show`: Show detailed organization metadata and settings.
+  - `[ORGANIZATION]`: Organization name or slug (optional if detected from context).
+  - `-o, --organization`: Organization name override.
+  - `-f, --format`: Output format: `table` (default) or `json`.
+
+---
+
 ## `tfc workspace`
 Workspace management and inspection.
 

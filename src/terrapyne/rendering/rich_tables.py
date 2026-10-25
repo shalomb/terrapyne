@@ -6,6 +6,7 @@ from datetime import datetime as dt_datetime
 from rich.table import Table
 
 from terrapyne.models.diagnostic import Diagnostic
+from terrapyne.models.organization import Organization
 from terrapyne.models.plan import Plan
 from terrapyne.models.project import Project
 from terrapyne.models.run import Run
@@ -15,6 +16,8 @@ from terrapyne.models.vcs import VCSConnection
 from terrapyne.models.workspace import Workspace
 from terrapyne.rendering.logging import console
 from terrapyne.rendering.table_renderer import (
+    OrganizationDetailRenderer,
+    OrganizationTableRenderer,
     ProjectDetailRenderer,
     ProjectTableRenderer,
     RunDetailRenderer,
@@ -494,3 +497,29 @@ def render_vcs_connections(
         )
 
     console.print(table)
+
+
+def render_organizations(
+    organizations: Sequence[Organization],
+    title: str = "Organizations",
+    total_count: int | None = None,
+) -> None:
+    """Render organizations as a Rich table.
+
+    Args:
+        organizations: List of organization instances
+        title: Table title
+        total_count: Optional total count from API metadata
+    """
+    renderer = OrganizationTableRenderer()
+    renderer.render(organizations, title=title, total_count=total_count, console_instance=console)
+
+
+def render_organization_detail(organization: Organization) -> None:
+    """Render detailed organization information.
+
+    Args:
+        organization: Organization instance
+    """
+    renderer = OrganizationDetailRenderer()
+    renderer.render(organization, console_instance=console)

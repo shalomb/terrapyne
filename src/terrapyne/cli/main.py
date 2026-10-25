@@ -12,6 +12,7 @@ from terrapyne.cli import (
     debug_cmd,
     harness_cmd,
     local_cmd,
+    org_cmd,
     profile_cmd,
     project_cmd,
     run_cmd,
@@ -32,6 +33,9 @@ app = typer.Typer(
 )
 # Add profile commands
 app.add_typer(profile_cmd.app, name="profile")
+
+# Add organization commands
+app.add_typer(org_cmd.app, name="org")
 
 # Add raw API gateway command (escape hatch)
 

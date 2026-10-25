@@ -38,6 +38,7 @@ All API operations are accessed through `TFCClient` properties:
 
 | Property | Class | Operations |
 |---|---|---|
+| `client.organizations` | `OrganizationAPI` | list, get |
 | `client.workspaces` | `WorkspaceAPI` | list, get, get_by_id, get_variables, create_variable, update_variable |
 | `client.runs` | `RunsAPI` | list, get, create, apply, get_plan, get_plan_logs, get_apply_logs, poll_until_complete |
 | `client.projects` | `ProjectAPI` | list, get_by_name, get_by_id, list_team_access |
@@ -52,6 +53,7 @@ All API responses are parsed into type-safe Pydantic models. You can import them
 ```python
 from terrapyne import (
     Apply,
+    Organization,
     Plan,
     Project,
     Run,
@@ -77,6 +79,7 @@ Each model has a `from_api_response(data)` class method for parsing raw API resp
 | Model | Description | Key Attributes |
 |---|---|---|
 | `Workspace` | Represents a Terraform Cloud workspace. | `id`, `name`, `terraform_version`, `working_directory`, `execution_mode` |
+| `Organization` | Represents a Terraform Cloud organization. | `id`, `name`, `external_id`, `email`, `collaborator_auth_policy`, `plan_identifier`, `cost_estimation_enabled`, `session_timeout`, `default_execution_mode` |
 | `WorkspaceVCS` | VCS repository settings linked to a workspace. | `identifier`, `branch`, `oauth_token_id` |
 | `WorkspaceVariable` | A variable defined in a workspace (Terraform or Environment). | `id`, `key`, `value`, `category`, `sensitive`, `hcl` |
 | `VariableSet` | A reusable group of variables scoped to an organization or projects. | `id`, `name`, `description`, `global`, `project_count`, `var_count` |

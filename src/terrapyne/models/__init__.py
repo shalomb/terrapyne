@@ -2,6 +2,7 @@
 
 from .apply import Apply
 from .diagnostic import Diagnostic, DiagnosticCategory, DiagnosticSeverity
+from .organization import Organization
 from .plan import Plan
 from .project import Project
 from .run import Run, RunStatus
@@ -17,6 +18,7 @@ __all__ = [
     "Diagnostic",
     "DiagnosticCategory",
     "DiagnosticSeverity",
+    "Organization",
     "Plan",
     "Project",
     "Run",
