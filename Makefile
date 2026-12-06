@@ -56,6 +56,9 @@ test-imports: ## Rung 0.25: Import linter (blocking)
 test-typecheck: ## Rung 0.35: Type check (blocking)
 	uv run mypy src/
 
+test-ty: ## Type check with ty (advisory, non-blocking while ty is in beta)
+	uv run ty check src/ || true
+
 test-lint: ## Rung 0.5: Full lint (blocking)
 	uv run ruff check src/ tests/
 
