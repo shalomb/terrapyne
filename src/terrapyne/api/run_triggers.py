@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import builtins
 from typing import TYPE_CHECKING, Any
 
 from terrapyne.models.run_trigger import RunTrigger
@@ -16,7 +17,7 @@ class RunTriggersAPI:
     def __init__(self, client: "TFCClient"):
         self.client = client
 
-    def list(self, workspace_id: str) -> list[RunTrigger]:
+    def list(self, workspace_id: str) -> builtins.list[RunTrigger]:
         """List upstream run trigger sources for a workspace.
 
         Args:
@@ -31,7 +32,7 @@ class RunTriggersAPI:
             "include": "source-workspace",
             "page[size]": 100,
         }
-        triggers: list[RunTrigger] = []
+        triggers: builtins.list[RunTrigger] = []
         page = 1
 
         while True:
