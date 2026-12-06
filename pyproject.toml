@@ -1,18 +1,21 @@
 [project]
 name = "terrapyne"
 version = "0.1.0"
-description = "Wrapper around terraform"
+description = "Typed Python SDK and scriptable CLI for HCP Terraform (Terraform Cloud) and Terraform Enterprise"
 readme = "README.md"
 requires-python = ">=3.12,<4.0"
 authors = []
-license = { text = "Apache License Version 2.0" }
+license = "Apache-2.0"
+license-files = ["LICENSE"]
 
-keywords = ["terraform", "wrapper"]
+keywords = ["terraform", "terraform-cloud", "hcp-terraform", "terraform-enterprise", "sdk", "cli", "devops"]
 
 classifiers = [
     "Development Status :: 3 - Alpha",
     "Intended Audience :: Developers",
-    "License :: OSI Approved :: Apache Software License",
+    "Environment :: Console",
+    "Topic :: System :: Systems Administration",
+    "Typing :: Typed",
     "Programming Language :: Python :: 3.12",
 ]
 
@@ -29,13 +32,21 @@ dependencies = [
     "python-decouple>=3.8",
 ]
 
+[project.urls]
+Homepage = "https://github.com/shalomb/terrapyne"
+Documentation = "https://github.com/shalomb/terrapyne/tree/main/docs"
+Issues = "https://github.com/shalomb/terrapyne/issues"
+Changelog = "https://github.com/shalomb/terrapyne/blob/main/CHANGELOG.md"
+
 [project.scripts]
 terrapyne = "terrapyne.cli.main:app"
 tfc = "terrapyne.cli.main:app"
 
-[project.optional-dependencies]
+[dependency-groups]
 dev = [
-    "pytest>=8.0.0",
+    "import-linter>=2.11",
+    "pytest>=9.0.3",
+    "pytest-randomly==3.16.0",
     "pytest-cov>=4.1.0",
     "pytest-httpx>=0.30.0",
     "pytest-mock>=3.12.0",
@@ -47,15 +58,11 @@ dev = [
     "ruff>=0.3.0",
     "pre-commit>=3.6.0",
     "types-pyyaml>=6.0.12.12",
-    "types-setuptools>=69.1.0",
 ]
 
 [build-system]
-requires = ["setuptools>=61.0"]
-build-backend = "setuptools.build_meta"
-
-[tool.setuptools.packages.find]
-where = ["src"]
+requires = ["uv_build>=0.8.0,<0.14"]
+build-backend = "uv_build"
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
@@ -100,10 +107,3 @@ namespace_packages = true
 files = ["src"]
 exclude = ["src/terrapyne/logging.py", "src/terrapyne/terrapyne.py"]
 
-[dependency-groups]
-dev = [
-    "import-linter>=2.11",
-    "pytest>=9.0.3",
-    "pytest-bdd>=7.1.0",
-    "pytest-randomly==3.16.0",
-]
