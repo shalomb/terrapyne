@@ -138,12 +138,18 @@ The client exposes `workspaces`, `runs`, `projects`, `teams`, `state_versions`, 
 
 ## Development
 
+Everything runs through [uv](https://docs.astral.sh/uv/); there is no virtualenv to activate and no `requirements.txt`.
+
 ```bash
-uv sync                                     # install, including dev dependencies
+uv sync                                     # create .venv with runtime + dev dependencies
 uv run pytest                               # unit, integration and BDD tests
 uv run ruff check . && uv run ruff format . # lint and format
-uv run mypy src/                            # type check
+uv run mypy src/                            # type check (blocking)
+uv run ty check src/                        # type check with ty (advisory while in beta)
+uv build                                    # build sdist and wheel
 ```
+
+`make help` lists the full test ladder (`make test-fast` is the inner loop).
 
 The project is developed test-first: Gherkin specifications in `tests/features/` describe behaviour, unit tests drive the implementation, and every commit follows the Conventional Commits format. See [CONTRIBUTING.md](CONTRIBUTING.md) for the workflow and [SECURITY.md](SECURITY.md) for reporting vulnerabilities.
 
