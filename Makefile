@@ -9,20 +9,6 @@ MAKEFLAGS         += --warn-undefined-variables
 SHELL             := /bin/bash
 .SHELLFLAGS       := -o errexit -o nounset -o pipefail -u -ec
 
-PATH              := $(PWD)/bin:$(PWD)/venv/bin:$(HOME)/go/bin:$(PATH)
-PYTHONPATH        := $(PWD)/venv
-
-APT_INSTALL       := sudo apt install -yyq --no-install-recommends --no-install-suggests
-
-SYSTEM_PIP        := pip3
-PYTHON            := $(PWD)/venv/bin/python3
-PYTEST            := $(PWD)/venv/bin/pytest
-COVERAGE          := $(PWD)/venv/bin/coverage
-FLAKE8            := $(PWD)/venv/bin/flake8
-BLACK             := $(PWD)/venv/bin/black
-PIP3              := $(PWD)/venv/bin/pip3
-YQ                := $(PWD)/venv/bin/yq -y
-PIPREQS           := $(PWD)/venv/bin/pipreqs
 
 num_cpus  = $(shell lscpu | awk '/^CPU.s/{ print $$2 }')
 
@@ -35,34 +21,15 @@ else
 	VERBOSITY=0
 endif
 
-.PHONY: help init test requirements venv lint format typecheck quality clean install install-dev uninstall reinstall upgrade check-path
+.PHONY: help init test lint format typecheck quality clean install install-dev uninstall reinstall upgrade check-path
 
 help: ## Show this help
 	@grep -E '^[a-zA-Z_-]+:.*?## .*$$' $(MAKEFILE_LIST) | \
 	  sort | awk 'BEGIN {FS = ":.*?## "}; \
 	  {printf "\033[36m%-30s\033[0m %s\n", $$1, $$2}'
 
-# Legacy venv-based targets retained for backwards compatibility
-init-legacy: venv dev requirements ## Initialize legacy virtualenv-based environment
-	source venv/bin/activate
-	poetry env info || true
-
-venv:
-	pip3 install -U pip --break-system-packages
-	python3 -mvenv venv/
-
-requirements:
-	source venv/bin/activate
-	poetry install
-
-dev:
-	source venv/bin/activate
-	$(PIP3) install poetry setuptools wheel pip
-	poetry check || true
-
-# New uv-based targets
 uv-init: ## Initialize environment using uv
-	uv sync --all-extras
+	uv sync
 	uv run pre-commit install
 	uv run pre-commit install --hook-type pre-push
 	@echo "✅ Development environment ready!"
@@ -71,7 +38,6 @@ uv-init: ## Initialize environment using uv
 
 # Default init now points to uv-init
 init: uv-init ## Initialize development environment using uv
-	@echo "Use 'make init-legacy' to setup the legacy venv-based environment if needed."
 
 test: test-all ## (alias) Run all tests
 
@@ -174,7 +140,7 @@ build: format test-fast ## Validate code
 	@echo "✅ Build validation passed!"
 
 clean: ## Clean build artifacts
-	rm -rf .venv .pytest_cache .mypy_cache htmlcov .coverage dist/ build/ *.egg-info
+	rm -rf .venv .pytest_cache .mypy_cache .ruff_cache htmlcov .coverage dist/ build/ *.egg-info
 	find src tests -name "__pycache__" -exec rm -rf {} + 2>/dev/null || true
 
 # Installation targets
@@ -192,7 +158,7 @@ install: ## Install terrapyne CLI to ~/.local/bin using uv (editable mode)
 
 install-dev: ## Install in editable mode for development
 	@echo "📦 Installing terrapyne in editable mode..."
-	uv pip install -e ".[dev]"
+	uv sync
 	@echo "✅ Development installation complete!"
 	@echo "💡 Changes to source code will be immediately available"
 
