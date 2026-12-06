@@ -1,148 +1,149 @@
 # Terrapyne
 
-[![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](https://opensource.org/licenses/Apache-2.0)
-[![Python 3.12+](https://img.shields.io/badge/python-3.12+-blue.svg)](https://www.python.org/downloads/)
-[![CI](https://github.com/your-org/terrapyne/actions/workflows/pytest.yaml/badge.svg)](https://github.com/your-org/terrapyne/actions/workflows/pytest.yaml)
-[![codecov](https://codecov.io/gh/your-org/terrapyne/branch/main/graph/badge.svg)](https://codecov.io/gh/your-org/terrapyne)
+[![CI](https://github.com/shalomb/terrapyne/actions/workflows/pytest.yaml/badge.svg)](https://github.com/shalomb/terrapyne/actions/workflows/pytest.yaml)
+[![Python 3.12+](https://img.shields.io/badge/python-3.12%2B-3776AB.svg?logo=python&logoColor=white)](https://www.python.org/downloads/)
+[![License: Apache 2.0](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
+[![Typed: Pydantic v2](https://img.shields.io/badge/typed-pydantic%20v2-E92063.svg)](https://docs.pydantic.dev/)
+[![Code style: Ruff](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/ruff/main/assets/badge/v2.json)](https://github.com/astral-sh/ruff)
+[![Status: Alpha](https://img.shields.io/badge/status-alpha-orange.svg)](CHANGELOG.md)
 
-**A Python CLI and strongly-typed SDK for Terraform Cloud.**
+**A typed Python SDK and a scriptable CLI for HCP Terraform (Terraform Cloud) and Terraform Enterprise.**
 
-Terraform Cloud (TFC) is a powerful platform, but building higher-order automation on top of its raw REST API is tedious. You find yourself writing the same pagination logic, state-polling loops, and JSON parsing over and over.
+Terrapyne is one codebase with two front doors:
 
-**Terrapyne** bridges this gap. It provides a robust, Pydantic-typed Python SDK for complex automation (CI/CD pipelines, internal developer portals, AI agents) and a clean, Unix-friendly CLI for your daily ad-hoc workflows.
+| | **SDK** — `import terrapyne` | **CLI** — `tfc` |
+|---|---|---|
+| For | Platform tooling, CI/CD, GitOps bots, portals, agents | Engineers at a terminal, shell scripts, pipelines |
+| Gives you | Pydantic models, pagination, polling, typed errors | Task-shaped commands, rich tables, `--format json` |
+| Built on | `httpx` + `pydantic` + `tenacity` | The SDK itself, via `typer` + `rich` |
 
----
+The CLI is a thin layer over the SDK, so anything you can do at the prompt you can also do in Python, with the same models and the same behaviour.
 
-## ⚡ Why Terrapyne? (The 30-Second Skim)
+## Why Terrapyne
 
-For the DevOps and Platform Engineer, Terrapyne is built to get out of your way:
+The HCP Terraform REST API is complete but low level: JSON:API envelopes, cursor pagination, asynchronous runs that must be polled, and logs that must be fetched separately. Every team that automates against it ends up writing the same plumbing. Terrapyne is that plumbing, done once and tested.
 
-- **Unix-Philosophy CLI**: Stop clicking through the UI. Every command supports `--format json`, so you can pipe TFC state directly into `jq`, `grep`, or your CI/CD scripts.
-- **Type-Safe SDK**: Full Pydantic models for TFC resources. Catch errors in your IDE, not at runtime.
-- **Higher-Order Abstractions**: Stop writing `while True:` loops to poll run status. Terrapyne handles polling, pagination, and log streaming natively.
-- **Built for AI & Agents**: Structured outputs and clean interfaces make Terrapyne the perfect toolchain for LLMs and autonomous agents managing infrastructure.
+**As a library**
 
----
+- **Typed resources.** Workspaces, runs, plans, applies, projects, teams, state versions, variable sets and VCS connections are Pydantic v2 models, so editors and `mypy` catch mistakes before the API does.
+- **Higher-order operations.** `runs.poll_until_complete()`, workspace cloning (with variables and VCS settings), run triggers and state output retrieval are single calls, not loops you maintain.
+- **A clear error hierarchy.** `TFCNotFoundError`, `TFCAuthenticationError`, `TFCRateLimitError`, `TFCConflictError` and friends let you handle failures by type rather than by status code.
+- **Retries and resilience.** Transient failures and rate limits are retried with backoff.
+- **Plain-text plan parsing.** Remote runs only expose human-readable plan logs; `PlanParser` turns them into structured resource changes.
 
-## 🛠️ The CLI: CI/CD & Terminal Workflows
+**As a CLI**
 
-The `tfc` CLI isn't just a 1:1 API wrapper; it's designed around the questions infrastructure engineers actually ask when they get paged.
+- **Built around questions, not endpoints.** `tfc run errors` finds what is failing across an organisation; `tfc workspace health` and `tfc run diagnostics` explain why.
+- **Script-ready.** Every listing and show command supports `--format json`; `--quiet` suppresses UI output for clean piping into `jq`.
+- **Context-aware.** Run inside a Terraform working directory and the organisation and workspace are detected from the backend configuration.
+- **Profiles.** Named profiles switch between organisations and hosts, including Terraform Enterprise.
+- **Agent-friendly.** Predictable, structured output and non-interactive defaults make it a safe tool surface for LLM agents.
 
-### Diagnostics & Incident Response
-Get answers fast, right where your tools are.
+## Installation
+
+Terrapyne is not yet published to PyPI. Install from GitHub:
 
 ```bash
-# Find failing runs across all your workspaces instantly
+# As a CLI tool
+uv tool install git+https://github.com/shalomb/terrapyne
+
+# As a library dependency
+uv add git+https://github.com/shalomb/terrapyne
+```
+
+Requires Python 3.12 or later.
+
+## Authentication
+
+Terrapyne reuses your existing Terraform credentials. A token is resolved in this order:
+
+1. The `TFC_TOKEN` environment variable
+2. Terraform's credentials file, `~/.terraform.d/credentials.tfrc.json` (as written by `terraform login`)
+
+## CLI quick start
+
+```bash
+# What is failing across the organisation right now?
 tfc run errors
 
-# Get raw state outputs to use in local scripts or debugging
-tfc state outputs db_connection_string -w db-production --raw
+# Why is this workspace unhealthy?
+tfc workspace health my-workspace
 
-# Tail live logs for a stuck plan right in your terminal
-tfc run follow run-123abc456
+# Stream logs from a run in progress
+tfc run follow run-AbC123xyz
+
+# Read a state output for use in a script
+tfc state outputs my-workspace db_endpoint --raw
+
+# Trigger a plan and wait for it, with machine-readable output
+tfc run trigger my-workspace --format json
+
+# Clone a workspace, its variables and VCS settings
+tfc workspace clone app-staging app-pentest --with-variables --with-vcs
+
+# Compose with standard Unix tools
+tfc workspace list --search app- --format json | jq -r '.[].name'
 ```
 
-### Scripting & Pipelines
-JSON output is a first-class citizen, making pipeline integration trivial.
+Command groups: `workspace`, `run`, `project`, `team`, `state`, `varset`, `vcs`, `profile`, `debug`, `local`. `tfc api` is available as a low-level escape hatch for endpoints not yet covered. Run `tfc <group> --help` for details, or see the [CLI reference](docs/reference/cli-reference.md).
 
-```bash
-# Get all workspaces in a project and feed them into a script
-tfc project show "Core Infrastructure" --format json | jq -r '.workspaces[].name'
-
-# Clone a staging environment and trigger a run programmatically
-tfc workspace clone app-staging --new-name app-pentest
-tfc run trigger -w app-pentest --format json
-```
-
----
-
-## 🏗️ The SDK: Higher-Order Automation
-
-If you are building custom tooling, GitOps bots, or internal portals, the Terrapyne SDK provides the heavy lifting.
+## SDK quick start
 
 ```python
 from terrapyne import TFCClient
 
 with TFCClient(organization="my-org") as client:
-    # 1. Type-safe resource fetching
     ws = client.workspaces.get("web-frontend")
-    
-    # 2. Trigger a plan with native Python objects
+
     run = client.runs.create(
         workspace_id=ws.id,
-        message="Automated infrastructure update via Terrapyne",
+        message="Automated update via Terrapyne",
     )
-    print(f"Started run: {run.id}")
 
-    # 3. Built-in blocking and polling (no manual loops required)
-    final_run = client.runs.poll_until_complete(
+    final = client.runs.poll_until_complete(
         run.id,
-        callback=lambda r: print(f"Status: {r.status.value}")
+        callback=lambda r: print(f"status: {r.status.value}"),
     )
 
-    if final_run.status.value == "planned":
-        print("Plan finished. Ready for automated or manual review.")
+    print(f"{final.id} finished as {final.status.value}")
 ```
 
-### Advanced Automation
-
-Terrapyne makes it easy to orchestrate complex workflows, like discovering a workspace's VCS repository and triggering a plan with real-time status polling.
+Handling failures by type:
 
 ```python
-from terrapyne import TFCClient
+from terrapyne import TFCClient, TFCNotFoundError
 
 with TFCClient(organization="my-org") as client:
-    # 1. Discover VCS details for a workspace
-    vcs = client.vcs.get_workspace_vcs(workspace_id="ws-123")
-    if vcs:
-        print(f"Connected to: {vcs.identifier} ({vcs.branch})")
-
-    # 2. Trigger a new plan with a custom message
-    run = client.runs.create(
-        workspace_id="ws-123",
-        message="SDK-triggered infrastructure update",
-        debug=True  # Enables TFC debugging-mode
-    )
-    print(f"Run triggered: {run.id}")
-
-    # 3. Poll until the plan is ready or fails
-    final_run = client.runs.poll_until_complete(
-        run.id,
-        callback=lambda r: print(f"Current Status: {r.status.value}")
-    )
-
-    if final_run.status.value == "planned":
-        print("✅ Plan complete! Review the changes in TFC.")
+    try:
+        ws = client.workspaces.get("does-not-exist")
+    except TFCNotFoundError:
+        ...
 ```
 
----
+The client exposes `workspaces`, `runs`, `projects`, `teams`, `state_versions`, `vcs`, `varsets` and `run_triggers`. See the [SDK guide](docs/reference/sdk.md) and the runnable scripts in [`examples/`](examples/).
 
-## 📦 Installation
+## Documentation
+
+| Topic | Link |
+|---|---|
+| SDK reference | [docs/reference/sdk.md](docs/reference/sdk.md) |
+| CLI reference | [docs/reference/cli-reference.md](docs/reference/cli-reference.md) |
+| Architecture decisions | [docs/explanation/architecture/](docs/explanation/architecture/) |
+| Plan parser design | [docs/explanation/plan-parser.md](docs/explanation/plan-parser.md) |
+| Behaviour specifications | [docs/explanation/bdd-specifications.md](docs/explanation/bdd-specifications.md) |
+| Examples | [examples/](examples/) |
+
+## Development
 
 ```bash
-# Recommended (using uv)
-uv add terrapyne
-
-# Or via standard pip
-pip install terrapyne
+uv sync                                     # install, including dev dependencies
+uv run pytest                               # unit, integration and BDD tests
+uv run ruff check . && uv run ruff format . # lint and format
+uv run mypy src/                            # type check
 ```
 
-## 📚 Documentation
+The project is developed test-first: Gherkin specifications in `tests/features/` describe behaviour, unit tests drive the implementation, and every commit follows the Conventional Commits format. See [CONTRIBUTING.md](CONTRIBUTING.md) for the workflow and [SECURITY.md](SECURITY.md) for reporting vulnerabilities.
 
-Dive deeper into Terrapyne's capabilities and design:
-
-- [SDK Guide](docs/reference/sdk.md) — Reference for the Python library.
-- [Architecture Decision Records (ADRs)](docs/explanation/architecture/) — Why we made certain design choices.
-- [BDD Specifications](docs/explanation/bdd-specifications.md) — The behavior specifications driving the features.
-- [Plan Parser Analysis](docs/explanation/plan-parser.md) — Details on how we extract data from plain text plans.
-
-## 🧪 Engineering Standards
-
-We hold Terrapyne to strict quality standards:
-- **TDD / Red-Green-Refactor**: Driven by the Farley TDD principles.
-- **BDD**: Adzic-style Gherkin feature files (`tests/features/`) for real-world behaviors.
-- **Atomic Commits**: Strict Conventional Commits protocol.
-
-## 📄 License
+## License
 
 Licensed under the [Apache License, Version 2.0](LICENSE).
