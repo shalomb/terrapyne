@@ -4,14 +4,17 @@ Get up and running with Terrapyne in under 5 minutes.
 
 ## 1. Installation
 
-Terrapyne requires Python 3.12 or later. We recommend using `uv` for the fastest installation.
+Terrapyne requires Python 3.12 or later and is managed with [uv](https://docs.astral.sh/uv/). It is not yet on PyPI, so install from GitHub:
 
 ```bash
-# Recommended (using uv)
-uv add terrapyne
+# Try the CLI without installing
+uvx --from git+https://github.com/shalomb/terrapyne tfc --help
 
-# Or via standard pip
-pip install terrapyne
+# Install the CLI as a tool
+uv tool install git+https://github.com/shalomb/terrapyne
+
+# Add the SDK to your project
+uv add git+https://github.com/shalomb/terrapyne
 ```
 
 ## 2. Authentication
