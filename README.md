@@ -41,13 +41,16 @@ The HCP Terraform REST API is complete but low level: JSON:API envelopes, cursor
 
 ## Installation
 
-Terrapyne is not yet published to PyPI. Install from GitHub:
+Terrapyne is a standard `pyproject.toml` project managed with [uv](https://docs.astral.sh/uv/). It is not yet on PyPI, so install from GitHub:
 
 ```bash
-# As a CLI tool
+# Run the CLI without installing anything
+uvx --from git+https://github.com/shalomb/terrapyne tfc --help
+
+# Install the CLI as a tool on your PATH
 uv tool install git+https://github.com/shalomb/terrapyne
 
-# As a library dependency
+# Add the SDK to your project
 uv add git+https://github.com/shalomb/terrapyne
 ```
 
