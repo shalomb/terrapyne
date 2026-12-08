@@ -7,9 +7,11 @@ Plane map and ladder commands: [catalog-info.yaml](catalog-info.yaml). Terms: [G
 
 | Question | Read |
 |---|---|
-| What is it, who is it for? | [README.md](README.md) |
-| What is planned or in flight? | [PLAN.md](PLAN.md) (epics), [TODO.md](TODO.md) (backlog) |
-| Why is it built this way? What is forbidden? | [docs/explanation/architecture/](docs/explanation/architecture/) (ADRs, C4 views) |
+| Why does it exist? Who is it for? | [product/vision.md](product/vision.md) |
+| What is changing, and why now? | [PLAN.md](PLAN.md) epics, status Draft ([briefs](briefs/README.md)); [TODO.md](TODO.md) for small fixes |
+| Why did it change? | [PLAN.md](PLAN.md) epics, status Done, by the `EPIC-NNN` in the commit trailer or scenario tag; [CHANGELOG.md](CHANGELOG.md) |
+| Why is it built this way? What is forbidden? | [ADRs](docs/explanation/architecture/README.md) |
+| What are its neighbours? | [context-map.md](docs/explanation/architecture/context-map.md) |
 | How does it behave? | [tests/features/](tests/features/) (Gherkin scenarios) |
 | Which layers may import which? | [.importlinter](.importlinter) |
 | What is the public surface? | [docs/reference/sdk.md](docs/reference/sdk.md), [docs/reference/cli-reference.md](docs/reference/cli-reference.md) |
@@ -17,12 +19,13 @@ Plane map and ladder commands: [catalog-info.yaml](catalog-info.yaml). Terms: [G
 
 ## Truth order
 
-When sources disagree: passing scenarios and fitness checks > ADRs > PLAN.md > prose docs.
+When sources disagree: passing scenarios and fitness checks > ADRs > Draft epics > Done epics > prose docs.
 Report the conflict; do not resolve it silently.
 
 ## Before you commit
 
-Run the commit station, `make test-fast` (lint, mypy, import contracts, audits). The pre-commit hook runs it on push. Never bypass it; fix the cause.
+Run the commit station, `make test-fast` (lint, mypy, import contracts, audits). The pre-commit hook runs it on every commit. Never bypass it; fix the cause.
+Name the epic in a commit trailer: `Refs: EPIC-011`. A code comment with an ADR ID is a guard: read the ADR before you change that code.
 
 ```bash
 uv sync                # runtime + dev dependencies
@@ -32,6 +35,7 @@ make test-ci           # merge station: full ladder
 
 ## Local deltas
 
+- Briefs are `PLAN.md` epics and ADRs live in `docs/explanation/architecture/` ([ADR-008](docs/explanation/architecture/ADR-008-declarative-repo-plane-mapping.md)).
 - Agents MUST prefer high-level subcommands (`tfc workspace`, `tfc run`, `tfc project`, `tfc team`, `tfc state`) over `tfc api`, the escape hatch for uncovered endpoints. See [CLI command hierarchy](docs/standards/cli-command-hierarchy.md).
 - Destructive commands from agents need an agent session ([ADR-007](docs/explanation/architecture/ADR-007-session-gated-deletions-for-agents.md)).
 - Output defaults depend on whether stdout is a TTY ([ADR-006](docs/explanation/architecture/ADR-006-tty-aware-output-defaults.md)).
