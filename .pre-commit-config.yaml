@@ -1,5 +1,5 @@
 repos:
-  # --- Pre-commit (inner loop: every commit) ---
+  # --- Format (every commit) ---
   - repo: https://github.com/astral-sh/ruff-pre-commit
     rev: v0.15.8
     hooks:
@@ -7,21 +7,14 @@ repos:
         args: ["--fix"]
       - id: ruff-format
 
-  - repo: local
-    hooks:
-      - id: mypy
-        name: mypy
-        entry: uv run mypy src/
-        language: system
-        pass_filenames: false
-        types: [python]
-
-  # --- Pre-push (inner loop: fast checks only) ---
+  # --- Commit gate (R0-R1, every commit, offline, ~10s) ---
+  # Spec rule 9: lint, mypy, import contracts and audits on every commit.
   - repo: local
     hooks:
       - id: test-fast
-        name: test-fast (lint + typecheck)
+        name: test-fast (commit gate)
         entry: make test-fast
         language: system
         pass_filenames: false
-        stages: [pre-push]
+        always_run: true
+        stages: [pre-commit, pre-push]
