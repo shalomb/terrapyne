@@ -1240,16 +1240,17 @@ class TerraformPlainTextPlanParser:
         if not self.ERROR_BOX_START.match(lines[start_idx]):
             return None, start_idx + 1
 
+        location: dict[str, Any] = {
+            "filename": None,
+            "start": {"line": None, "column": None},
+            "end": {"line": None, "column": None},
+        }
         diagnostic: dict[str, Any] = {
             "severity": "error",
             "summary": "",
             "detail": "",
             "address": None,
-            "range": {
-                "filename": None,
-                "start": {"line": None, "column": None},
-                "end": {"line": None, "column": None},
-            },
+            "range": location,
         }
 
         i = start_idx

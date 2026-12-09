@@ -131,7 +131,7 @@ class DetailRenderer(ABC, Generic[T]):
 # Concrete implementations for each entity type
 
 
-class WorkspaceTableRenderer(TableRenderer["Workspace"]):  # type: ignore
+class WorkspaceTableRenderer(TableRenderer["Workspace"]):
     """Render workspace list as a table."""
 
     def __init__(self, no_truncate: bool = False) -> None:
@@ -150,7 +150,7 @@ class WorkspaceTableRenderer(TableRenderer["Workspace"]):  # type: ignore
         table.add_column("VCS Branch", style="cyan", no_wrap=False)
         table.add_column("Locked", style="cyan", no_wrap=False)
 
-    def get_row(self, entity: Workspace) -> list[str]:  # type: ignore
+    def get_row(self, entity: Workspace) -> list[str]:
         from terrapyne.models.workspace import Workspace
 
         if not isinstance(entity, Workspace):
@@ -166,17 +166,17 @@ class WorkspaceTableRenderer(TableRenderer["Workspace"]):  # type: ignore
         ]
 
 
-class WorkspaceDetailRenderer(DetailRenderer["Workspace"]):  # type: ignore
+class WorkspaceDetailRenderer(DetailRenderer["Workspace"]):
     """Render workspace detail information."""
 
-    def get_title(self, entity: Workspace) -> str:  # type: ignore
+    def get_title(self, entity: Workspace) -> str:
         from terrapyne.models.workspace import Workspace
 
         if not isinstance(entity, Workspace):
             return "Workspace"
         return f"Workspace: {entity.name}"
 
-    def get_fields(self, entity: Workspace) -> list[tuple[str, str]]:  # type: ignore
+    def get_fields(self, entity: Workspace) -> list[tuple[str, str]]:
         from terrapyne.models.workspace import Workspace
 
         if not isinstance(entity, Workspace):
@@ -226,7 +226,7 @@ class WorkspaceDetailRenderer(DetailRenderer["Workspace"]):  # type: ignore
         return dt.strftime("%Y-%m-%d %H:%M:%S")
 
 
-class RunTableRenderer(TableRenderer["Run"]):  # type: ignore
+class RunTableRenderer(TableRenderer["Run"]):
     """Render run list as a table."""
 
     def get_title(self, count: int | None = None) -> str:
@@ -244,7 +244,7 @@ class RunTableRenderer(TableRenderer["Run"]):  # type: ignore
         table.add_column("Changes", style="cyan", no_wrap=False)
         table.add_column("Created By", style="cyan", no_wrap=False)
 
-    def get_row(self, entity: Run) -> list[str]:  # type: ignore
+    def get_row(self, entity: Run) -> list[str]:
         from terrapyne.models.run import Run
 
         if not isinstance(entity, Run):
@@ -269,14 +269,14 @@ class RunTableRenderer(TableRenderer["Run"]):  # type: ignore
         ]
 
 
-class RunDetailRenderer(DetailRenderer["Run"]):  # type: ignore
+class RunDetailRenderer(DetailRenderer["Run"]):
     """Render run detail information."""
 
     def __init__(
         self,
         workspace_name: str | None = None,
         organization: str | None = None,
-        plan: Plan | None = None,  # type: ignore
+        plan: Plan | None = None,
         diagnostics: Sequence[Diagnostic] | None = None,
     ) -> None:
         """Initialize renderer with optional workspace name, organization, plan, and diagnostics."""
@@ -285,14 +285,14 @@ class RunDetailRenderer(DetailRenderer["Run"]):  # type: ignore
         self.plan = plan
         self.diagnostics = list(diagnostics or [])
 
-    def get_title(self, entity: Run) -> str:  # type: ignore
+    def get_title(self, entity: Run) -> str:
         from terrapyne.models.run import Run
 
         if not isinstance(entity, Run):
             return "Run"
         return f"Run: {entity.id}"
 
-    def get_fields(self, entity: Run) -> list[tuple[str, str]]:  # type: ignore
+    def get_fields(self, entity: Run) -> list[tuple[str, str]]:
         from terrapyne.models.run import Run
 
         if not isinstance(entity, Run):
@@ -469,7 +469,7 @@ def render_diagnostics(
         out_console.print(panel)
 
 
-class ProjectTableRenderer(TableRenderer["Project"]):  # type: ignore
+class ProjectTableRenderer(TableRenderer["Project"]):
     """Render project list as a table."""
 
     def __init__(self, workspace_counts: dict[str, int] | None = None) -> None:
@@ -482,7 +482,7 @@ class ProjectTableRenderer(TableRenderer["Project"]):  # type: ignore
     def get_columns(self) -> list[str]:
         return ["Project", "Description", "Workspaces", "Created"]
 
-    def get_row(self, entity: Project) -> list[str]:  # type: ignore
+    def get_row(self, entity: Project) -> list[str]:
         from terrapyne.models.project import Project
 
         if not isinstance(entity, Project):
@@ -504,21 +504,21 @@ class ProjectTableRenderer(TableRenderer["Project"]):  # type: ignore
         ]
 
 
-class ProjectDetailRenderer(DetailRenderer["Project"]):  # type: ignore
+class ProjectDetailRenderer(DetailRenderer["Project"]):
     """Render project detail information."""
 
     def __init__(self, workspace_count: int | None = None) -> None:
         """Initialize renderer with optional workspace count."""
         self.workspace_count = workspace_count
 
-    def get_title(self, entity: Project) -> str:  # type: ignore
+    def get_title(self, entity: Project) -> str:
         from terrapyne.models.project import Project
 
         if not isinstance(entity, Project):
             return "Project"
         return f"Project: {entity.name}"
 
-    def get_fields(self, entity: Project) -> list[tuple[str, str]]:  # type: ignore
+    def get_fields(self, entity: Project) -> list[tuple[str, str]]:
         from terrapyne.models.project import Project
 
         if not isinstance(entity, Project):

@@ -239,7 +239,7 @@ def render_run_detail(
     run: Run,
     workspace_name: str | None = None,
     organization: str | None = None,
-    plan: "Plan | None" = None,  # type: ignore
+    plan: "Plan | None" = None,
     diagnostics: Sequence[Diagnostic] | None = None,
 ) -> None:
     """Render detailed run information.

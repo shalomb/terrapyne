@@ -2,12 +2,12 @@
 
 import contextlib
 import os
-from collections.abc import Iterator
+from collections.abc import Generator
 
 
 # https://stackoverflow.com/a/75049063/742600
 @contextlib.contextmanager
-def change_directory(new_dir: str | os.PathLike[str]) -> Iterator[None]:
+def change_directory(new_dir: str | os.PathLike[str]) -> Generator[None]:
     """Change directory context manager."""
     old_dir = os.getcwd()
 

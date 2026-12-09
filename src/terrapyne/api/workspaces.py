@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import builtins
 import re
 from collections.abc import Iterator
 from fnmatch import fnmatchcase
@@ -153,7 +154,7 @@ class WorkspaceAPI:
         response = self.client.get(path, params=params)
         return Workspace.from_api_response(response["data"], response.get("included", []))
 
-    def get_variables(self, workspace_id: str) -> list[WorkspaceVariable]:  # type: ignore[valid-type]
+    def get_variables(self, workspace_id: str) -> builtins.list[WorkspaceVariable]:
         """Get variables for a workspace.
 
         Args:

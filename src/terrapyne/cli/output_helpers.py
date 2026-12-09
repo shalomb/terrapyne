@@ -18,12 +18,11 @@ def set_console(new_console: Console) -> None:
     console.legacy_windows = False
     error_console._width = new_console.width
     error_console.legacy_windows = False
-    if hasattr(new_console, "force_terminal"):
-        console._force_terminal = new_console.force_terminal
-        error_console._force_terminal = new_console.force_terminal
-    elif hasattr(new_console, "_force_terminal"):
-        console._force_terminal = new_console._force_terminal
-        error_console._force_terminal = new_console._force_terminal
+    force_terminal: bool | None = getattr(
+        new_console, "force_terminal", getattr(new_console, "_force_terminal", None)
+    )
+    console._force_terminal = force_terminal
+    error_console._force_terminal = force_terminal
 
 
 def set_quiet_mode(quiet: bool) -> None:

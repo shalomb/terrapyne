@@ -168,30 +168,28 @@ class RunsAPI:
             TFCAPIError: If creation fails
         """
         path = "/runs"
+        attributes: dict[str, Any] = {
+            "auto-apply": auto_apply,
+            "is-destroy": is_destroy,
+            "refresh-only": refresh_only,
+        }
+        if message:
+            attributes["message"] = message
+        if target_addrs:
+            attributes["target-addrs"] = target_addrs
+        if replace_addrs:
+            attributes["replace-addrs"] = replace_addrs
+        if debug:
+            attributes["debugging-mode"] = True
+
         payload: dict[str, Any] = {
             "data": {
-                "attributes": {
-                    "auto-apply": auto_apply,
-                    "is-destroy": is_destroy,
-                    "refresh-only": refresh_only,
-                },
+                "attributes": attributes,
                 "relationships": {
                     "workspace": {"data": {"type": "workspaces", "id": workspace_id}}
                 },
             }
         }
-
-        if message:
-            payload["data"]["attributes"]["message"] = message
-
-        if target_addrs:
-            payload["data"]["attributes"]["target-addrs"] = target_addrs
-
-        if replace_addrs:
-            payload["data"]["attributes"]["replace-addrs"] = replace_addrs
-
-        if debug:
-            payload["data"]["attributes"]["debugging-mode"] = True
 
         response = self.client.post(path, json_data=payload)
         return Run.from_api_response(response["data"])
@@ -234,12 +232,12 @@ class RunsAPI:
         cv_id = cv_response["data"]["id"]
 
         # 2. Create a run referencing the speculative configuration-version
+        run_attributes: dict[str, Any] = {"auto-apply": False, "is-destroy": False}
+        if message:
+            run_attributes["message"] = message
         run_payload: dict[str, Any] = {
             "data": {
-                "attributes": {
-                    "auto-apply": False,
-                    "is-destroy": False,
-                },
+                "attributes": run_attributes,
                 "relationships": {
                     "workspace": {"data": {"type": "workspaces", "id": workspace_id}},
                     "configuration-version": {
@@ -248,8 +246,6 @@ class RunsAPI:
                 },
             }
         }
-        if message:
-            run_payload["data"]["attributes"]["message"] = message
 
         response = self.client.post("/runs", json_data=run_payload)
         return Run.from_api_response(response["data"])
