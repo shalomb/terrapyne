@@ -26,6 +26,7 @@ from terrapyne.core.exceptions import (
 )
 
 if TYPE_CHECKING:
+    from terrapyne.api.organizations import OrganizationAPI
     from terrapyne.api.projects import ProjectAPI
     from terrapyne.api.run_triggers import RunTriggersAPI
     from terrapyne.api.runs import RunsAPI
@@ -92,6 +93,13 @@ class TFCClient:
     def close(self) -> None:
         """Close the underlying HTTP client."""
         self.client.close()
+
+    @cached_property
+    def organizations(self) -> "OrganizationAPI":
+        """Get organizations API instance."""
+        from terrapyne.api.organizations import OrganizationAPI
+
+        return OrganizationAPI(self)
 
     @cached_property
     def workspaces(self) -> "WorkspaceAPI":

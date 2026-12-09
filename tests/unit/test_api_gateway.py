@@ -8,6 +8,7 @@ import pytest
 from typer.testing import CliRunner
 
 from terrapyne.cli.api_cmd import (
+    SUBCOMMAND_EQUIVALENTS,
     get_subcommand_hint,
     interpolate_endpoint,
     load_request_payload,
@@ -285,6 +286,9 @@ def test_get_subcommand_hint_matches():
     assert "tfc vcs list" in (
         get_subcommand_hint("GET", "/organizations/my-org/oauth-clients") or ""
     )
+    assert "tfc org list" in (get_subcommand_hint("GET", "/organizations") or "")
+    assert "tfc org show" in (get_subcommand_hint("GET", "/organizations/takeda") or "")
+    assert len(SUBCOMMAND_EQUIVALENTS) > 0
 
 
 def test_get_subcommand_hint_no_match():

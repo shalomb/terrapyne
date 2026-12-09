@@ -21,6 +21,7 @@ if TYPE_CHECKING:
     from rich.console import Console
 
     from terrapyne.models.diagnostic import Diagnostic
+    from terrapyne.models.organization import Organization
     from terrapyne.models.plan import Plan
     from terrapyne.models.project import Project
     from terrapyne.models.run import Run
@@ -540,6 +541,74 @@ class ProjectDetailRenderer(DetailRenderer["Project"]):
             fields.append(("Workspaces", str(self.workspace_count)))
         else:
             fields.append(("Workspaces", str(entity.resource_count)))
+
+        if entity.created_at:
+            fields.append(
+                (
+                    "Created",
+                    entity.created_at.strftime("%Y-%m-%d %H:%M:%S"),
+                )
+            )
+
+        return fields
+
+
+class OrganizationTableRenderer(TableRenderer["Organization"]):
+    """Render organization list as a table."""
+
+    def get_title(self, count: int | None = None) -> str:
+        return "Organizations"
+
+    def get_columns(self) -> list[str]:
+        return ["Name", "Email", "Collaborator Auth Policy", "Plan / Trial", "Created"]
+
+    def get_row(self, entity: Organization) -> list[str]:
+        from terrapyne.models.organization import Organization
+
+        if not isinstance(entity, Organization):
+            return []
+
+        created_str = entity.created_at.strftime("%Y-%m-%d") if entity.created_at else "-"
+
+        return [
+            entity.name,
+            entity.email or "-",
+            entity.collaborator_auth_policy or "-",
+            entity.plan_identifier or "-",
+            created_str,
+        ]
+
+
+class OrganizationDetailRenderer(DetailRenderer["Organization"]):
+    """Render organization detail information."""
+
+    def get_title(self, entity: Organization) -> str:
+        from terrapyne.models.organization import Organization
+
+        if not isinstance(entity, Organization):
+            return "Organization"
+        return f"Organization: {entity.name}"
+
+    def get_fields(self, entity: Organization) -> list[tuple[str, str]]:
+        from terrapyne.models.organization import Organization
+
+        if not isinstance(entity, Organization):
+            return []
+
+        fields: list[tuple[str, str]] = [
+            ("ID", entity.id),
+            ("Name", entity.name),
+            ("External ID", entity.external_id or "-"),
+            ("Email", entity.email or "-"),
+            ("Collaborator Auth Policy", entity.collaborator_auth_policy or "-"),
+            ("Plan", entity.plan_identifier or "-"),
+            ("Cost Estimation Enabled", "✅ Yes" if entity.cost_estimation_enabled else "❌ No"),
+            (
+                "Session Timeout",
+                f"{entity.session_timeout} minutes" if entity.session_timeout is not None else "-",
+            ),
+            ("Default Execution Mode", entity.default_execution_mode or "-"),
+        ]
 
         if entity.created_at:
             fields.append(

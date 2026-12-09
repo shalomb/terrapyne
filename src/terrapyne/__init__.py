@@ -9,7 +9,9 @@ Library Usage:
 
 __version__ = "0.1.0"
 
+
 from .api.client import TFCClient
+from .api.organizations import OrganizationAPI
 from .api.projects import ProjectAPI
 from .api.runs import RunsAPI
 from .api.teams import TeamsAPI
@@ -36,6 +38,7 @@ from .core.exceptions import (
 )
 from .core.plan_parser import TerraformPlainTextPlanParser as PlanParser
 from .models.apply import Apply
+from .models.organization import Organization
 from .models.plan import Plan
 from .models.project import Project
 from .models.run import Run, RunStatus
@@ -74,6 +77,8 @@ __all__ = [
     "VCSAPI",
     "Apply",
     "CloneWorkspaceAPI",
+    "Organization",
+    "OrganizationAPI",
     "Plan",
     "PlanParser",
     "Project",
