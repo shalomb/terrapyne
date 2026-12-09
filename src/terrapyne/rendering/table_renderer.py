@@ -558,7 +558,7 @@ class ProjectDetailRenderer(DetailRenderer["Project"]):
         return fields
 
 
-class ExplorerWorkspaceTableRenderer(TableRenderer["ExplorerWorkspaceRow"]):  # type: ignore
+class ExplorerWorkspaceTableRenderer(TableRenderer["ExplorerWorkspaceRow"]):
     """Table renderer for Explorer workspace inventory."""
 
     def get_title(self, count: int | None = None) -> str:
@@ -586,7 +586,7 @@ class ExplorerWorkspaceTableRenderer(TableRenderer["ExplorerWorkspaceRow"]):  # 
         table.add_column("RUM Count", justify="right")
         table.add_column("Terraform Version", style="green")
 
-    def get_row(self, entity: ExplorerWorkspaceRow) -> list[str]:  # type: ignore
+    def get_row(self, entity: ExplorerWorkspaceRow) -> list[str]:
         drift_str = "Yes" if entity.drifted else ("No" if entity.drifted is False else "-")
         checks_str = (
             "Pass"
@@ -604,7 +604,7 @@ class ExplorerWorkspaceTableRenderer(TableRenderer["ExplorerWorkspaceRow"]):  # 
         ]
 
 
-class ExplorerProviderTableRenderer(TableRenderer["ExplorerProviderRow"]):  # type: ignore
+class ExplorerProviderTableRenderer(TableRenderer["ExplorerProviderRow"]):
     """Table renderer for Explorer provider inventory."""
 
     def get_title(self, count: int | None = None) -> str:
@@ -621,7 +621,7 @@ class ExplorerProviderTableRenderer(TableRenderer["ExplorerProviderRow"]):  # ty
         table.add_column("Version", style="green")
         table.add_column("Workspaces", justify="right")
 
-    def get_row(self, entity: ExplorerProviderRow) -> list[str]:  # type: ignore
+    def get_row(self, entity: ExplorerProviderRow) -> list[str]:
         return [
             entity.name,
             entity.source or "-",
@@ -630,7 +630,7 @@ class ExplorerProviderTableRenderer(TableRenderer["ExplorerProviderRow"]):  # ty
         ]
 
 
-class ExplorerModuleTableRenderer(TableRenderer["ExplorerModuleRow"]):  # type: ignore
+class ExplorerModuleTableRenderer(TableRenderer["ExplorerModuleRow"]):
     """Table renderer for Explorer module inventory."""
 
     def get_title(self, count: int | None = None) -> str:
@@ -647,7 +647,7 @@ class ExplorerModuleTableRenderer(TableRenderer["ExplorerModuleRow"]):  # type: 
         table.add_column("Version", style="green")
         table.add_column("Workspaces", justify="right")
 
-    def get_row(self, entity: ExplorerModuleRow) -> list[str]:  # type: ignore
+    def get_row(self, entity: ExplorerModuleRow) -> list[str]:
         return [
             entity.name,
             entity.source or "-",
@@ -656,7 +656,7 @@ class ExplorerModuleTableRenderer(TableRenderer["ExplorerModuleRow"]):  # type: 
         ]
 
 
-class ExplorerTFVersionTableRenderer(TableRenderer["ExplorerTFVersionRow"]):  # type: ignore
+class ExplorerTFVersionTableRenderer(TableRenderer["ExplorerTFVersionRow"]):
     """Table renderer for Explorer Terraform version inventory."""
 
     def get_title(self, count: int | None = None) -> str:
@@ -671,7 +671,7 @@ class ExplorerTFVersionTableRenderer(TableRenderer["ExplorerTFVersionRow"]):  # 
         table.add_column("Terraform Version", style="bold green")
         table.add_column("Workspaces", justify="right")
 
-    def get_row(self, entity: ExplorerTFVersionRow) -> list[str]:  # type: ignore
+    def get_row(self, entity: ExplorerTFVersionRow) -> list[str]:
         return [
             entity.version,
             str(entity.workspace_count),
