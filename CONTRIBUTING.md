@@ -65,7 +65,7 @@ uv run ruff check src/ tests/
 uv run ruff format src/ tests/
 
 # Type check
-uv run mypy src/
+uv run ty check src/
 ```
 
 - **Type Hints:** Required for all function signatures. Use Pydantic models for data structures.

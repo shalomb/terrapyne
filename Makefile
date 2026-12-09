@@ -33,8 +33,8 @@ uv-init: ## Initialize environment using uv
 	uv run pre-commit install
 	uv run pre-commit install --hook-type pre-push
 	@echo "✅ Development environment ready!"
-	@echo "   pre-commit: ruff + mypy (every commit)"
-	@echo "   pre-push:   make test-ci (every push)"
+	@echo "   pre-commit: ruff + make test-fast (every commit)"
+	@echo "   pre-push:   make test-fast (every push)"
 
 # Default init now points to uv-init
 init: uv-init ## Initialize development environment using uv
@@ -54,10 +54,7 @@ test-imports: ## Rung 0.25: Import linter (blocking)
 	PYTHONPATH=src uv run lint-imports
 
 test-typecheck: ## Rung 0.35: Type check (blocking)
-	uv run mypy src/
-
-test-ty: ## Type check with ty (advisory, non-blocking while ty is in beta)
-	uv run ty check src/ || true
+	uv run ty check src/
 
 test-lint: ## Rung 0.5: Full lint (blocking)
 	uv run ruff check src/ tests/
@@ -143,7 +140,7 @@ build: format test-fast ## Validate code
 	@echo "✅ Build validation passed!"
 
 clean: ## Clean build artifacts
-	rm -rf .venv .pytest_cache .mypy_cache .ruff_cache htmlcov .coverage dist/ build/ *.egg-info
+	rm -rf .venv .pytest_cache .ruff_cache htmlcov .coverage dist/ build/ *.egg-info
 	find src tests -name "__pycache__" -exec rm -rf {} + 2>/dev/null || true
 
 # Installation targets

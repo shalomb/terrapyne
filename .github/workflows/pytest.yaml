@@ -41,12 +41,8 @@ jobs:
     - name: Lint
       run: make test-lint
 
-    - name: Typecheck
+    - name: Typecheck (ty)
       run: make test-typecheck
-
-    - name: Typecheck (ty, advisory)
-      continue-on-error: true
-      run: uv run ty check src/
 
     - name: Tests + coverage
       run: uv run python -m pytest tests/ -m "not uat" --cov=src --cov-report=term --no-header -q

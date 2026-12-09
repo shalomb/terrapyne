@@ -18,7 +18,7 @@ Commits that match this definition can be reordered, cherry-picked, reverted, an
 Before any commit lands, this must pass locally:
 
 ```bash
-make test-fast    # ruff + import-linter + mypy + ruff-lint
+make test-fast    # ruff + import-linter + ty + ruff-lint
 make test-all     # full pytest suite
 ```
 

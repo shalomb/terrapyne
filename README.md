@@ -25,7 +25,7 @@ The HCP Terraform REST API is complete but low level: JSON:API envelopes, cursor
 
 **As a library**
 
-- **Typed resources.** Workspaces, runs, plans, applies, projects, teams, state versions, variable sets and VCS connections are Pydantic v2 models, so editors and `mypy` catch mistakes before the API does.
+- **Typed resources.** Workspaces, runs, plans, applies, projects, teams, state versions, variable sets and VCS connections are Pydantic v2 models, so editors and type checkers catch mistakes before the API does.
 - **Higher-order operations.** `runs.poll_until_complete()`, workspace cloning (with variables and VCS settings), run triggers and state output retrieval are single calls, not loops you maintain.
 - **A clear error hierarchy.** `TFCNotFoundError`, `TFCAuthenticationError`, `TFCRateLimitError`, `TFCConflictError` and friends let you handle failures by type rather than by status code.
 - **Retries and resilience.** Transient failures and rate limits are retried with backoff.
@@ -158,8 +158,7 @@ Everything runs through [uv](https://docs.astral.sh/uv/); there is no virtualenv
 uv sync                                     # create .venv with runtime + dev dependencies
 uv run pytest                               # unit, integration and BDD tests
 uv run ruff check . && uv run ruff format . # lint and format
-uv run mypy src/                            # type check (blocking)
-uv run ty check src/                        # type check with ty (advisory while in beta)
+uv run ty check src/                        # type check
 uv build                                    # build sdist and wheel
 ```
 

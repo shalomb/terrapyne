@@ -114,7 +114,7 @@ This document maps the dependencies and integration points between terrapyne and
 #### **Type Checking & Linting**
 | Dependency | Type | Purpose | Impact | Status |
 |------------|------|---------|--------|--------|
-| **mypy** | Type Checker | Python type annotations validation | Medium | ✅ Implemented |
+| **ty** | Type Checker | Python type annotations validation | Medium | ✅ Implemented |
 | **ruff** | Linter/Formatter | Code style, import organization | Medium | ✅ Implemented |
 
 ---

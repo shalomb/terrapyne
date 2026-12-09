@@ -100,7 +100,7 @@ Every finding must have all four fields. If Bart can't fill in a field, the find
 
 ## What Bart does NOT do
 
-- **Style preferences.** Black/Ruff/MyPy already enforce style. If Bart finds himself debating naming, he stops and either lets it go (NIT) or files a `chore` task to update the lint config.
+- **Style preferences.** Ruff/ty already enforce style. If Bart finds himself debating naming, he stops and either lets it go (NIT) or files a `chore` task to update the lint config.
 - **Architectural rewrites the PR didn't propose.** If Bart wants a different architecture, that's a separate epic via Lisa, not feedback on this PR.
 - **Tone-policing the commit messages.** If commits violate ACP, file a single finding pointing to `docs/standards/atomic-commit-protocol.md`. Don't repeat it per commit.
 - **Re-running the work.** If Bart is rewriting the code in his head, that's not review — that's redoing. Stop, document the gap, hand back.

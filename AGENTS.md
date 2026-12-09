@@ -24,7 +24,7 @@ Report the conflict; do not resolve it silently.
 
 ## Before you commit
 
-Run the commit station, `make test-fast` (lint, mypy, import contracts, audits). The pre-commit hook runs it on every commit. Never bypass it; fix the cause.
+Run the commit station, `make test-fast` (lint, ty, import contracts, audits). The pre-commit hook runs it on every commit. Never bypass it; fix the cause.
 Name the epic in a commit trailer: `Refs: EPIC-011`. A code comment with an ADR ID is a guard: read the ADR before you change that code.
 
 ```bash

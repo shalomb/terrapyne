@@ -36,7 +36,7 @@ Atomic Commit Protocol (ACP) is **mandatory, not optional**:
    ```bash
    uv run pytest tests/ --ignore=tests/uat -x -q --no-header --cov=src --cov-report=term
    uv run ruff check src/ tests/
-   uv run mypy src/
+   uv run ty check src/
    ```
 3. **Conventional Commits format** — `feat:`, `fix:`, `docs:`, `test:`, `refactor:`, `chore:`.
 4. **No AI markers** — no co-author lines, no AI attribution anywhere.
@@ -54,7 +54,7 @@ Always isolate your work. Before beginning an implementation plan:
 
 **Pre-commit checks:**
 - Ruff (linting, formatting)
-- MyPy (type checking)
+- ty (type checking)
 - Test coverage (≥65%)
 
 **All commits must pass locally before pushing** — no fix-up commits.
