@@ -1,7 +1,7 @@
 # ADR-002: Run Model Enrichment via Included Resources
 
 **Date:** 2026-04-12  
-**Status:** Proposed  
+**Status:** Accepted  
 **Relates to:** feat/workspace-dashboard, workspace-enrichment feature branch  
 
 ## Context

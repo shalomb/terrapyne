@@ -1,7 +1,7 @@
 # ADR-003: API Include Parameters and Pagination Compatibility
 
 **Date:** 2026-04-12  
-**Status:** Proposed  
+**Status:** Accepted  
 **Relates to:** feat/workspace-dashboard, API consolidation  
 
 ## Context

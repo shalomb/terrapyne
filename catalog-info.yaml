@@ -1,0 +1,29 @@
+# Repo manifest for the org catalog. Spec: declarative-repo@0.1 (ecosystem.md).
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: terrapyne
+  description: Typed Python SDK and scriptable CLI for HCP Terraform and Terraform Enterprise
+  annotations:
+    github.com/project-slug: shalomb/terrapyne
+    declarative-repo/conforms-to: "declarative-repo@0.1"
+    declarative-repo/level: "L1"
+    # Plane map: role -> path(s). Empty = role not used here.
+    declarative-repo/role.code: "src/terrapyne"
+    declarative-repo/role.scenarios: "tests/features"
+    declarative-repo/role.tests: "tests"
+    declarative-repo/role.fitness: ".importlinter, Makefile (audit-* targets)"
+    declarative-repo/role.contracts: ""
+    declarative-repo/role.reference: "docs/reference"
+    # Ladder binding: station -> the one command that runs it.
+    declarative-repo/station.commit: "make test-fast"
+    declarative-repo/station.merge: "make test-ci"
+    declarative-repo/station.scheduled: ""
+spec:
+  type: library
+  lifecycle: experimental
+  owner: user:shalomb
+  system: terraform-automation
+  providesApis: []
+  consumesApis: []
+  dependsOn: []

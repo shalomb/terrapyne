@@ -1,7 +1,7 @@
 # ADR-001: Workspace Dashboard Architecture
 
 **Date:** 2026-04-12  
-**Status:** Proposed  
+**Status:** Accepted  
 **Relates to:** feat/workspace-dashboard  
 
 ## Context

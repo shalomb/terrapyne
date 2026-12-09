@@ -1,7 +1,7 @@
 # ADR-004: Workspace Dashboard BDD Testing Strategy
 
 **Date:** 2026-04-12  
-**Status:** Proposed  
+**Status:** Accepted  
 **Relates to:** feat/workspace-dashboard, BDD/TDD practices  
 
 ## Context

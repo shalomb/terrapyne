@@ -5,9 +5,7 @@ Python SDK for Terraform Cloud. Use terrapyne as a library in your own scripts.
 ## Installation
 
 ```bash
-pip install terrapyne
-# or
-uv add terrapyne
+uv add git+https://github.com/shalomb/terrapyne   # not yet on PyPI
 ```
 
 ## Quick Start

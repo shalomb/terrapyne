@@ -125,6 +125,18 @@ with TFCClient(organization="my-org") as client:
 
 The client exposes `workspaces`, `runs`, `projects`, `teams`, `state_versions`, `vcs`, `varsets` and `run_triggers`. See the [SDK guide](docs/reference/sdk.md) and the runnable scripts in [`examples/`](examples/).
 
+## Troubleshoot
+
+| Symptom | Try |
+|---|---|
+| `TFCAuthenticationError` or 401 | Set `TFC_TOKEN`, or run `terraform login` to write `~/.terraform.d/credentials.tfrc.json` |
+| "No organization specified" | Pass `-o/--organization` to the subcommand, run inside a directory with a Terraform `cloud`/`remote` backend, or select one with `tfc profile use` |
+| Unexpected API responses | Re-run with `tfc --debug ...` to trace each API call |
+| Rate limiting on large organizations | Add `--cache-ttl 60` to reuse responses between calls |
+| Agent cannot delete a resource | Destructive commands from agents need a session; see [ADR-007](docs/explanation/architecture/ADR-007-session-gated-deletions-for-agents.md) |
+
+Bugs and feature requests: [GitHub issues](https://github.com/shalomb/terrapyne/issues).
+
 ## Documentation
 
 | Topic | Link |
@@ -137,6 +149,8 @@ The client exposes `workspaces`, `runs`, `projects`, `teams`, `state_versions`, 
 | Examples | [examples/](examples/) |
 
 ## Development
+
+Contributors and agents: start at [AGENTS.md](AGENTS.md).
 
 Everything runs through [uv](https://docs.astral.sh/uv/); there is no virtualenv to activate and no `requirements.txt`.
 

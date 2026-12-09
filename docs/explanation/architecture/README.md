@@ -2,6 +2,19 @@
 
 This directory contains Architecture Decision Records (ADRs) for major design decisions in the terrapyne project.
 
+| ID | Decision | Status |
+|---|---|---|
+| [ADR-001](ADR-001-workspace-dashboard-design.md) | Workspace dashboard architecture | Accepted |
+| [ADR-002](ADR-002-run-model-enrichment.md) | Run model enrichment patterns | Accepted |
+| [ADR-003](ADR-003-api-include-parameters.md) | API include parameters and pagination compatibility | Accepted |
+| [ADR-004](ADR-004-workspace-dashboard-testing.md) | Workspace dashboard BDD testing strategy | Accepted |
+| [ADR-005](ADR-005-plan-parser.md) | Plan parser analysis | Accepted |
+| [ADR-006](ADR-006-tty-aware-output-defaults.md) | TTY-aware output defaults | Accepted |
+| [ADR-007](ADR-007-session-gated-deletions-for-agents.md) | Session-gated deletions for agents | Accepted |
+| [ADR-008](ADR-008-declarative-repo-plane-mapping.md) | Map declarative-repo knowledge planes onto the existing layout | Accepted |
+
+Neighbours and contracts: [context-map.md](context-map.md). C4 views: [L1](c4-l1-system-context.md), [L2](c4-l2-containers.md), [L3](c4-l3-components.md).
+
 ## ADRs for Workspace Dashboard Feature (feat/workspace-dashboard)
 
 ### [ADR-001: Workspace Dashboard Architecture](ADR-001-workspace-dashboard-design.md)
