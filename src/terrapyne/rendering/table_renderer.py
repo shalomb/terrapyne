@@ -553,7 +553,7 @@ class ProjectDetailRenderer(DetailRenderer["Project"]):
         return fields
 
 
-class OrganizationTableRenderer(TableRenderer["Organization"]):  # type: ignore
+class OrganizationTableRenderer(TableRenderer["Organization"]):
     """Render organization list as a table."""
 
     def get_title(self, count: int | None = None) -> str:
@@ -562,7 +562,7 @@ class OrganizationTableRenderer(TableRenderer["Organization"]):  # type: ignore
     def get_columns(self) -> list[str]:
         return ["Name", "Email", "Collaborator Auth Policy", "Plan / Trial", "Created"]
 
-    def get_row(self, entity: Organization) -> list[str]:  # type: ignore
+    def get_row(self, entity: Organization) -> list[str]:
         from terrapyne.models.organization import Organization
 
         if not isinstance(entity, Organization):
@@ -579,17 +579,17 @@ class OrganizationTableRenderer(TableRenderer["Organization"]):  # type: ignore
         ]
 
 
-class OrganizationDetailRenderer(DetailRenderer["Organization"]):  # type: ignore
+class OrganizationDetailRenderer(DetailRenderer["Organization"]):
     """Render organization detail information."""
 
-    def get_title(self, entity: Organization) -> str:  # type: ignore
+    def get_title(self, entity: Organization) -> str:
         from terrapyne.models.organization import Organization
 
         if not isinstance(entity, Organization):
             return "Organization"
         return f"Organization: {entity.name}"
 
-    def get_fields(self, entity: Organization) -> list[tuple[str, str]]:  # type: ignore
+    def get_fields(self, entity: Organization) -> list[tuple[str, str]]:
         from terrapyne.models.organization import Organization
 
         if not isinstance(entity, Organization):
