@@ -1083,3 +1083,60 @@ Run is still created (soft warn, not hard stop) so agents can proceed if they kn
 - Emits raw JSON response to stdout (pipeable to `jq`), and diagnostic/error logs to stderr
 - Supports `--host` override for regional or private Terraform Enterprise endpoints
 
+
+---
+
+## Session Findings (live apply session, July 2026)
+
+Source: applying a feature branch to three VCS-connected workspaces (dev/tst/prd) with the terrapyne CLI.
+
+| # | Finding | Impact | Effort | WSJF | Status |
+|---|---|---|---|---|---|
+| S2 | `run trigger` on a VCS-connected workspace creates a manual run (null commit_sha) while the VCS webhook fires a second run | 🔴 | M | 2.0 | PARTIAL (AX9 warns) |
+| S3 | `run cancel`/`discard` 409 "transition not allowed" gives no current-status hint | 🟡 | S | 2.0 | TODO |
+| S4 | `run apply` prints `✓ Applied run` before the outcome is known, then `✗ Run failed` | 🟡 | S | 2.0 | TODO |
+| S5 | `run trigger --discard-older` can discard the run it just created | 🔴 | M | 2.0 | TODO |
+| S6 | No `run status <id>` command; status checks need `run list` + jq or `run show` + grep | 🟡 | S | 2.0 | TODO |
+| S7 | `workspace unlock` 409 "locked by Run X" does not suggest `tfc run discard X` | 🟡 | S | 2.0 | TODO (overlaps B18) |
+
+### S2 — `run trigger` on a VCS-connected workspace
+
+`run trigger` uploads a local configuration version, so the run has `commit_sha: null`. The webhook from the same push creates a second run from the real commit. The agent followed the manual run, which planned stale code.
+
+**Success Criteria**:
+- `tfc run trigger <vcs-ws>` exits non-zero: _"Workspace is VCS-connected. Push to git and let the webhook trigger the run, or use --force-manual."_
+- `--force-manual` keeps current behaviour
+- `--vcs` waits for the run triggered by the latest commit SHA and returns its ID
+
+### S3 — 409 on cancel/discard lacks state
+
+**Success Criteria**:
+- Error names the current status, e.g. `Cannot cancel run-xxx — current status is 'canceled' (terminal).`
+- JSON error envelope includes `current_status`
+
+### S4 — `run apply` output sequencing
+
+**Success Criteria**:
+- First line is `→ Apply approved: run-xxx` (no checkmark)
+- Final line is the authoritative `✓ Run completed` / `✗ Run failed with status: errored`
+- JSON: `{"approved": true, "status": "applied" | "errored"}`
+
+### S5 — `--discard-older` race
+
+**Success Criteria**:
+- Never discards the run created in the same invocation
+- Discard list is computed before the new run is created (or excludes its ID / anything newer than its `created_at`)
+
+### S6 — `run status <id>`
+
+**Success Criteria**:
+- `tfc run status run-xxx` prints one line, e.g. `cost_estimated`
+- `--format json` prints `{"id": "run-xxx", "status": "cost_estimated"}`
+- Non-zero exit for errored/canceled terminal states
+
+### S7 — `workspace unlock` remedy hint
+
+**Success Criteria**:
+- Extracts the locking run ID from the 409 body and shows its status
+- Suggests `discard` (cost_estimated/planned) or `cancel` (planning/pending)
+- JSON includes `locking_run_id`, `locking_run_status`, `hints`
