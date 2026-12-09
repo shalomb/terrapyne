@@ -44,6 +44,7 @@ All API operations are accessed through `TFCClient` properties:
 | `client.teams` | `TeamsAPI` | list_teams, get, create, update, delete, add/remove_member, get/set_project_access |
 | `client.state_versions` | `StateVersionsAPI` | list, get, get_current, download, list_outputs, find_version_before |
 | `client.vcs` | `VCSAPI` | get_workspace_vcs, update_workspace_branch, list_connections, list_repositories |
+| `client.explorer` | `ExplorerAPI` | query, export_csv |
 
 ## Pydantic Models
 
@@ -95,6 +96,11 @@ Each model has a `from_api_response(data)` class method for parsing raw API resp
 | `TeamProjectAccess` | Represents a team's permissions on a project. | `team_id`, `project_id`, `access` |
 | `Project` | Represents a project grouping workspaces. | `id`, `name`, `description` |
 | `VCSConnection` | An OAuth connection link to a VCS provider (e.g., GitHub, GitLab). | `id`, `service_provider`, `name` |
+| `ExplorerWorkspaceRow` | Workspace health, drift, and metadata row from TFC Explorer. | `id`, `workspace_name`, `project_name`, `current_run_status`, `drifted`, `resources_drifted` |
+| `ExplorerProviderRow` | Provider inventory row from TFC Explorer. | `id`, `name`, `source`, `version`, `workspace_count`, `workspaces` |
+| `ExplorerModuleRow` | Module inventory row from TFC Explorer. | `id`, `name`, `source`, `version`, `workspace_count`, `workspaces` |
+| `ExplorerTFVersionRow` | Terraform version distribution row from TFC Explorer. | `id`, `version`, `workspace_count`, `workspaces` |
+| `ExplorerSavedView` | Saved query view in TFC Explorer. | `id`, `name`, `view_type`, `filters` |
 
 
 ## Examples

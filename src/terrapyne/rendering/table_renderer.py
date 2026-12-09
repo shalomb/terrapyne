@@ -21,6 +21,12 @@ if TYPE_CHECKING:
     from rich.console import Console
 
     from terrapyne.models.diagnostic import Diagnostic
+    from terrapyne.models.explorer import (
+        ExplorerModuleRow,
+        ExplorerProviderRow,
+        ExplorerTFVersionRow,
+        ExplorerWorkspaceRow,
+    )
     from terrapyne.models.plan import Plan
     from terrapyne.models.project import Project
     from terrapyne.models.run import Run
@@ -550,3 +556,123 @@ class ProjectDetailRenderer(DetailRenderer["Project"]):
             )
 
         return fields
+
+
+class ExplorerWorkspaceTableRenderer(TableRenderer["ExplorerWorkspaceRow"]):
+    """Table renderer for Explorer workspace inventory."""
+
+    def get_title(self, count: int | None = None) -> str:
+        if count is not None:
+            return f"Explorer Workspaces ({count})"
+        return "Explorer Workspaces"
+
+    def get_columns(self) -> list[str]:
+        return [
+            "Workspace",
+            "Project",
+            "Run Status",
+            "Drifted",
+            "Checks",
+            "RUM Count",
+            "Terraform Version",
+        ]
+
+    def add_columns(self, table: Table) -> None:  # type: ignore[override]
+        table.add_column("Workspace", style="bold cyan", no_wrap=True)
+        table.add_column("Project", style="blue")
+        table.add_column("Run Status")
+        table.add_column("Drifted", justify="center")
+        table.add_column("Checks", justify="center")
+        table.add_column("RUM Count", justify="right")
+        table.add_column("Terraform Version", style="green")
+
+    def get_row(self, entity: ExplorerWorkspaceRow) -> list[str]:
+        drift_str = "Yes" if entity.drifted else ("No" if entity.drifted is False else "-")
+        checks_str = (
+            "Pass"
+            if entity.all_checks_succeeded
+            else ("Fail" if entity.all_checks_succeeded is False else "-")
+        )
+        return [
+            entity.workspace_name,
+            entity.project_name or "-",
+            entity.current_run_status or "-",
+            drift_str,
+            checks_str,
+            str(entity.current_rum_count) if entity.current_rum_count is not None else "-",
+            entity.workspace_terraform_version or "-",
+        ]
+
+
+class ExplorerProviderTableRenderer(TableRenderer["ExplorerProviderRow"]):
+    """Table renderer for Explorer provider inventory."""
+
+    def get_title(self, count: int | None = None) -> str:
+        if count is not None:
+            return f"Explorer Providers ({count})"
+        return "Explorer Providers"
+
+    def get_columns(self) -> list[str]:
+        return ["Provider", "Source", "Version", "Workspaces"]
+
+    def add_columns(self, table: Table) -> None:  # type: ignore[override]
+        table.add_column("Provider", style="bold cyan")
+        table.add_column("Source", style="dim")
+        table.add_column("Version", style="green")
+        table.add_column("Workspaces", justify="right")
+
+    def get_row(self, entity: ExplorerProviderRow) -> list[str]:
+        return [
+            entity.name,
+            entity.source or "-",
+            entity.version or "-",
+            str(entity.workspace_count),
+        ]
+
+
+class ExplorerModuleTableRenderer(TableRenderer["ExplorerModuleRow"]):
+    """Table renderer for Explorer module inventory."""
+
+    def get_title(self, count: int | None = None) -> str:
+        if count is not None:
+            return f"Explorer Modules ({count})"
+        return "Explorer Modules"
+
+    def get_columns(self) -> list[str]:
+        return ["Module", "Source", "Version", "Workspaces"]
+
+    def add_columns(self, table: Table) -> None:  # type: ignore[override]
+        table.add_column("Module", style="bold cyan")
+        table.add_column("Source", style="dim")
+        table.add_column("Version", style="green")
+        table.add_column("Workspaces", justify="right")
+
+    def get_row(self, entity: ExplorerModuleRow) -> list[str]:
+        return [
+            entity.name,
+            entity.source or "-",
+            entity.version or "-",
+            str(entity.workspace_count),
+        ]
+
+
+class ExplorerTFVersionTableRenderer(TableRenderer["ExplorerTFVersionRow"]):
+    """Table renderer for Explorer Terraform version inventory."""
+
+    def get_title(self, count: int | None = None) -> str:
+        if count is not None:
+            return f"Explorer Terraform Versions ({count})"
+        return "Explorer Terraform Versions"
+
+    def get_columns(self) -> list[str]:
+        return ["Terraform Version", "Workspaces"]
+
+    def add_columns(self, table: Table) -> None:  # type: ignore[override]
+        table.add_column("Terraform Version", style="bold green")
+        table.add_column("Workspaces", justify="right")
+
+    def get_row(self, entity: ExplorerTFVersionRow) -> list[str]:
+        return [
+            entity.version,
+            str(entity.workspace_count),
+        ]

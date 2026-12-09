@@ -26,6 +26,7 @@ from terrapyne.core.exceptions import (
 )
 
 if TYPE_CHECKING:
+    from terrapyne.api.explorer import ExplorerAPI
     from terrapyne.api.projects import ProjectAPI
     from terrapyne.api.run_triggers import RunTriggersAPI
     from terrapyne.api.runs import RunsAPI
@@ -82,6 +83,7 @@ class TFCClient:
             timeout=30.0,
             follow_redirects=True,
         )
+        self._client = self.client
 
     def __enter__(self) -> "TFCClient":
         return self
@@ -148,6 +150,13 @@ class TFCClient:
         from terrapyne.api.run_triggers import RunTriggersAPI
 
         return RunTriggersAPI(self)
+
+    @cached_property
+    def explorer(self) -> "ExplorerAPI":
+        """Get explorer API instance."""
+        from terrapyne.api.explorer import ExplorerAPI
+
+        return ExplorerAPI(self)
 
     def _sanitize_payload(self, payload: Any) -> Any:
         """Recursively redact sensitive values from API payloads."""
@@ -279,6 +288,28 @@ class TFCClient:
                 json.dump(data, f)
 
         return data
+
+    @retry(
+        stop=stop_after_attempt(3),
+        wait=wait_exponential(multiplier=1, min=2, max=10),
+        retry=retry_if_exception_type((TFCAPIError, TFCServerError)),
+        reraise=True,
+    )
+    def get_text(self, path: str, params: dict[str, Any] | None = None) -> str:
+        """GET request returning raw text response (e.g. for CSV exports).
+
+        Args:
+            path: API path (e.g., "/organizations/my-org/explorer/export/csv")
+            params: Query parameters
+
+        Returns:
+            Raw response text
+
+        Raises:
+            TFCAPIError: On TFC API errors
+        """
+        response = self._request("GET", path, params=params)
+        return response.text
 
     @retry(
         stop=stop_after_attempt(3),

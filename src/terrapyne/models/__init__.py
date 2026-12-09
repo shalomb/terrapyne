@@ -2,6 +2,13 @@
 
 from .apply import Apply
 from .diagnostic import Diagnostic, DiagnosticCategory, DiagnosticSeverity
+from .explorer import (
+    ExplorerModuleRow,
+    ExplorerProviderRow,
+    ExplorerSavedView,
+    ExplorerTFVersionRow,
+    ExplorerWorkspaceRow,
+)
 from .plan import Plan
 from .project import Project
 from .run import Run, RunStatus
@@ -17,6 +24,11 @@ __all__ = [
     "Diagnostic",
     "DiagnosticCategory",
     "DiagnosticSeverity",
+    "ExplorerModuleRow",
+    "ExplorerProviderRow",
+    "ExplorerSavedView",
+    "ExplorerTFVersionRow",
+    "ExplorerWorkspaceRow",
     "Plan",
     "Project",
     "Run",

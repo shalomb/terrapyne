@@ -6,6 +6,12 @@ from datetime import datetime as dt_datetime
 from rich.table import Table
 
 from terrapyne.models.diagnostic import Diagnostic
+from terrapyne.models.explorer import (
+    ExplorerModuleRow,
+    ExplorerProviderRow,
+    ExplorerTFVersionRow,
+    ExplorerWorkspaceRow,
+)
 from terrapyne.models.plan import Plan
 from terrapyne.models.project import Project
 from terrapyne.models.run import Run
@@ -15,6 +21,10 @@ from terrapyne.models.vcs import VCSConnection
 from terrapyne.models.workspace import Workspace
 from terrapyne.rendering.logging import console
 from terrapyne.rendering.table_renderer import (
+    ExplorerModuleTableRenderer,
+    ExplorerProviderTableRenderer,
+    ExplorerTFVersionTableRenderer,
+    ExplorerWorkspaceTableRenderer,
     ProjectDetailRenderer,
     ProjectTableRenderer,
     RunDetailRenderer,
@@ -494,3 +504,39 @@ def render_vcs_connections(
         )
 
     console.print(table)
+
+
+def render_explorer_workspaces(
+    rows: Sequence[ExplorerWorkspaceRow],
+    title: str = "Explorer Workspaces",
+    total_count: int | None = None,
+) -> None:
+    """Render Explorer workspaces as a Rich table."""
+    ExplorerWorkspaceTableRenderer().render(rows, title=title, total_count=total_count)
+
+
+def render_explorer_providers(
+    rows: Sequence[ExplorerProviderRow],
+    title: str = "Explorer Providers",
+    total_count: int | None = None,
+) -> None:
+    """Render Explorer providers as a Rich table."""
+    ExplorerProviderTableRenderer().render(rows, title=title, total_count=total_count)
+
+
+def render_explorer_modules(
+    rows: Sequence[ExplorerModuleRow],
+    title: str = "Explorer Modules",
+    total_count: int | None = None,
+) -> None:
+    """Render Explorer modules as a Rich table."""
+    ExplorerModuleTableRenderer().render(rows, title=title, total_count=total_count)
+
+
+def render_explorer_tf_versions(
+    rows: Sequence[ExplorerTFVersionRow],
+    title: str = "Explorer Terraform Versions",
+    total_count: int | None = None,
+) -> None:
+    """Render Explorer Terraform versions as a Rich table."""
+    ExplorerTFVersionTableRenderer().render(rows, title=title, total_count=total_count)

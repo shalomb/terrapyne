@@ -10,6 +10,7 @@ import typer
 from terrapyne.cli import (
     api_cmd,
     debug_cmd,
+    explore_cmd,
     harness_cmd,
     local_cmd,
     profile_cmd,
@@ -72,6 +73,10 @@ app.add_typer(local_cmd.app, name="local")
 
 # Add agent harness commands
 app.add_typer(harness_cmd.harness_app, name="harness")
+
+# Add explore commands
+app.add_typer(explore_cmd.app, name="explore")
+app.add_typer(explore_cmd.app, name="explorer", hidden=True)
 
 
 def version_callback(value: bool) -> None:

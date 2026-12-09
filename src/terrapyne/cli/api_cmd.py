@@ -147,7 +147,14 @@ HINT_PATTERNS: tuple[tuple[str, str, str], ...] = (
         r"^/organizations/[^/]+/oauth-clients",
         "Consider using 'tfc vcs list' to inspect VCS providers.",
     ),
+    (
+        r"GET",
+        r"^/organizations/[^/]+/explorer.*",
+        "Consider using 'tfc explore <workspaces|providers|modules|versions> -o <org>' for typed query and filtering.",
+    ),
 )
+
+SUBCOMMAND_EQUIVALENTS = HINT_PATTERNS
 
 
 def get_subcommand_hint(method: str, path: str) -> str | None:
