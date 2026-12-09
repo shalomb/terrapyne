@@ -111,7 +111,7 @@ uv run pytest --cov=terrapyne --cov-fail-under=65
 uv run ruff check . && uv run ruff format .
 
 # 4. Type check
-uv run mypy src/
+uv run ty check src/
 
 # 5. Review commits locally
 git log origin/main..HEAD --oneline
@@ -198,7 +198,7 @@ Reviewers should verify:
 
 - [ ] All tests pass (CI green)
 - [ ] Coverage ≥65% (or improved from before)
-- [ ] Type checks pass (`mypy`)
+- [ ] Type checks pass (`ty`)
 - [ ] Linting passes (`ruff`)
 - [ ] Commit messages are clear and follow conventions
 - [ ] No AI markers in code or commits

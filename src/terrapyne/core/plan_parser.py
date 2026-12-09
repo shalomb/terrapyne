@@ -559,7 +559,7 @@ class InAttributesStateHandler(StateHandler):
         resource_type = context.get("resource_type")
         resource_name = context.get("resource_name")
 
-        # Ensure required fields are strings (mypy type safety)
+        # Ensure required fields are strings (type safety)
         if not address or not resource_type or not resource_name:
             # If critical fields are missing, return None (shouldn't happen in practice)
             return ParserState.DONE, attr_next_idx, None
