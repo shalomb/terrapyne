@@ -4,10 +4,10 @@ This directory contains Architecture Decision Records (ADRs) for major design de
 
 | ID | Decision | Status |
 |---|---|---|
-| [ADR-001](ADR-001-workspace-dashboard-design.md) | Workspace dashboard architecture | Proposed |
-| [ADR-002](ADR-002-run-model-enrichment.md) | Run model enrichment patterns | Proposed |
-| [ADR-003](ADR-003-api-include-parameters.md) | API include parameters and pagination compatibility | Proposed |
-| [ADR-004](ADR-004-workspace-dashboard-testing.md) | Workspace dashboard BDD testing strategy | Proposed |
+| [ADR-001](ADR-001-workspace-dashboard-design.md) | Workspace dashboard architecture | Accepted |
+| [ADR-002](ADR-002-run-model-enrichment.md) | Run model enrichment patterns | Accepted |
+| [ADR-003](ADR-003-api-include-parameters.md) | API include parameters and pagination compatibility | Accepted |
+| [ADR-004](ADR-004-workspace-dashboard-testing.md) | Workspace dashboard BDD testing strategy | Accepted |
 | [ADR-005](ADR-005-plan-parser.md) | Plan parser analysis | Accepted |
 | [ADR-006](ADR-006-tty-aware-output-defaults.md) | TTY-aware output defaults | Accepted |
 | [ADR-007](ADR-007-session-gated-deletions-for-agents.md) | Session-gated deletions for agents | Accepted |
